@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "">
+<html xmlns="">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Factura de Pagos de Leche</title>
+
+    <style type="text/css">
+            @page {
+                size: a4 landscape;
+                margin: 1cm;
+            }
+
+            table tr {
+                text-align: center;
+            }
+
+
+
+
+
+    </style>
+</head>
+
+<body>
+<table align="center" width="100%" border="0" cellpadding="0" cellspacing="0">
+    <td colspan="2" style="color:#117583;text-align:left;font-family:sans-serif;font-size:16px;line-height:18px;">
+        <br>
+        <p style="font-size: 14px" align="center">
+            <b>Nit:{{acopio.asociacion.nit}}</b> <br>
+            {{acopio.asociacion.nombre}} <br>
+        </p>
+    </td>
+</table>
+<br>
+<br>
+
+<table align="center" width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr style="background-color:#F6F7F8;">
+        <td width="200%" style="background-color:#F6F7F8;color:#117583;font-family:sans-serif;font-size:14px;">
+
+            <table class="default">
+                <tr>
+                    <td>Cuidad : Popayán</td>
+                    <td>Fecha de pago :{{fecha}}</td>
+                    <td>Número de recibo:{{acopio.codigo}} - {{pagosleche.consecutivo}}</td>
+                </tr>
+
+                <tr>
+                    <td>Pagado a :{{ganadero.usuario.nombre1}}
+                        {%if ganadero.usuario.nombre2%}
+                        {{ganadero.usuario.nombre2}}
+                        {%endif%}
+                        {{ganadero.usuario.apellido1}}
+                        {%if ganadero.usuario.apellido2%}
+                        {{ ganadero.usuario.apellido2 }}
+                        {%endif%}
+
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+
+</table>
+
+
+<table align="center" width="100%" border="0" cellpadding="0" cellspacing="0">
+
+
+    <tr>
+        <td colspan="2">
+            <br>
+
+            <table style="border:1px solid #ECF0F1;border-collapse:collapse;font-family:sans-serif" width="100%"
+                   border="0" cellspacing="0" cellpadding="0">
+                <thead>
+                <tr bgcolor="#27AE60" style="color: #FFFFFF">
+                    <th style="padding: 2px;">Fecha</th>
+                    <th style="padding: 2px;">Valor litro</th>
+                    <th style="padding: 2px;">Cantidad de Litros</th>
+                    <th style="padding: 2px;">Valor Total a Pagar</th>
+                </tr>
+                </thead>
+                <tbody>
+                {%for lista in lista%}
+                <tr style="text-align: center;color: #273746">
+
+
+                    <td style="padding: 2px;">
+                        <p>
+                            {{lista.fechaentrega}}
+                        </p>
+                    </td>
+                    <td style="padding: 2px;">
+                        <p>{{valorlitro|floatformat}}</p>
+                    </td>
+                    <td style="padding: 2px;">
+                        <p>{{lista.cantidad |floatformat}} Litros</p>
+                    </td>
+                    <td style="padding: 2px;">
+                        <p>{% widthratio lista.cantidad 1 valorlitro %}</p>
+                    </td>
+
+                </tr>
+                {%endfor%}
+
+                <tr style="color: #117583">
+                    <td style="padding: 3px;" align="right" colspan="2">
+                        <p>Total</p>
+                    </td>
+                    <td style="padding: 3px;" align="center">
+                        <p>{{totallitros|floatformat}}</p>
+                    </td>
+                    <td style="padding: 3px;" align="center">
+                        <p>{{pagototal|floatformat}}</p>
+                    </td>
+
+                </tr>
+
+                <tr style="color: #117583">
+                    <td style="padding: 3px;" align="right" colspan="2">
+                        <p>Descuento</p>
+                    </td>
+                    <td style="padding: 3px;" align="center">
+                        <p>{{descripcion}}</p>
+                    </td>
+                    <td style="padding: 3px;" align="center">
+                        <p>{{descuento|floatformat}}</p>
+                    </td>
+                </tr>
+
+                <tr style="color: #117583">
+                    <td style="padding: 3px;" align="right" colspan="3">
+                        <p>Total</p>
+                    </td>
+                    <td style="padding: 3px;" align="center">
+                        <p>{{total|floatformat}}</p>
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+
+            <table align="center" width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tr style="background-color:#F6F7F8;">
+                    <td width="200%"
+                        style="background-color:#F6F7F8;color:#117583;font-family:sans-serif;font-size:14px;">
+
+                        <table class="default">
+
+
+                            <tr>
+                                <td>{{tesorero.usuario.nombre1}}
+                                    {%if tesorero.usuario.nombre2%}
+                                    {{tesorero.usuario.nombre2}}
+                                    {%endif%}
+                                    {{tesorero.usuario.apellido1}}
+                                    {%if tesorero.usuario.apellido2%}
+                                    {{ tesorero.usuario.apellido2 }}
+                                    {%endif%}
+
+                                </td>
+                                <td></td>
+                                <td>Firma del Ganadero:</td>
+                            </tr>
+                            <tr>
+                                <td>Cargo:Tesorero(A)
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Cédula :{{tesorero.usuario.documento}}
+                                </td>
+                                <td></td>
+                                <td>__________________________________</td>
+                            </tr>
+                               <tr>
+                                <td>
+                                </td>
+                                <td></td>
+                                <td>Cédula:{{ganadero.usuario.documento}}</td>
+                            </tr>
+
+                        </table>
+
+                    </td>
+                </tr>
+
+            </table>
+
+
+            <div style="color:#117583;text-align:center;font-family:sans-serif;font-size:10px;line-height:11px;">
+                <p style="font-family:sans-serif;font-size:12px;margin:20px 0px 0px 0px">
+                    Factura
+                </p>
+                <p style="margin-bottom:0px;">
+                    <span>Nit:{{acopio.asociacion.nit}}</span>
+
+                <hr width="10%" style="background-color:#F6F7F8;margin-top:2px;height:1px:border:0">
+                </p>
+            </div>
+            <br>
+            <div style="background-color:#F6F7F8;color:#6c757d;text-align:center;font-family:sans-serif;font-size:8px;line-height:11px;">
+
+            </div>
+        </td>
+    </tr>
+</table>
+</body>
+
+</html>

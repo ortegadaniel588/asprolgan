@@ -1,0 +1,31 @@
+<div class="modal-dialog  modal-dialog-centered">
+    <div class="modal-content">
+        <form role="form" action="{% url 'ganadero:urleditarruv' object.id %}" method="post"
+              enctype="multipart/form-data">
+            <div class="modal-header py-2">
+                <h3 class="modal-title"><b>EDITAR</b></h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="asociacion"> Fecha del Ruv * : </label>
+                        {{ form.fecharuv}}
+                    </div>
+                    <div class="form-group col-md-12">
+                        <label for="validar"> Aprobar * : </label>
+                        {{ form.validar}}
+                    </div>
+                    <div class="modal-footer mb-3">
+                        <button type="submit" class="btn btn-success"><i class="far fa-save"></i> Guardar</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,120 @@
+{% extends "indexganadero.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="col-lg-12 mt-4">
+        <div class="card">
+            <div class="card-header border-0">
+                <h3 class="text-center">Entrega de leche </h3>
+                {%if operador%}
+                <small class="text-muted"> <a class="btn text-info mb-3"
+                                              onclick="return abrir_modal('{% url 'ganadero:urlnuevaentregaleche' operador acopio %}')"
+                                              title="Editar">
+                 <i class="fas fa-plus-square"></i>
+                </a></small>
+
+                              <form action="{% url 'ganadero:urlentregaleche'%}" method="get">
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha inicio</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="inicio"
+                                    required autofocus placeholder="Ingrese fecha inicio">
+                        </div>
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha fin</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="fin"
+                                    required autofocus placeholder="Ingrese fecha fin">
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-4 text-center" style="">
+                        <button class="btn btn-success " type="submit" style="border-radius:30px;"><i
+                                class="fas fa-search"></i> Buscar
+                        </button>
+
+                        </button>
+                    </div>
+                </form>
+
+                {%if listaganaderoleche%}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead class="thead-dark">
+                        <tr>
+                            <th scope="col">fecha</th>
+                            <th scope="col">Medida regla</th>
+                            <th scope="col">Cantidad de litros</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Documento</th>
+                            <th scope="col">Telefono</th>
+                            <th scope="col">Placa</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for listleche in listaganaderoleche %}
+                        <tr>
+                            <td>{{listleche.fechaentrega}}</td>
+                            <td>{{listleche.medidaregla}}</td>
+                            <td>{{listleche.cantidad}}</td>
+                            <td>{{listleche.nombreconductor}}</td>
+                            <td>{{listleche.documento}}</td>
+                            <td>{{listleche.telefono}}</td>
+                            <td>{{listleche.placavehiculo}}</td>
+                            <td>
+                                <small class="text-muted"> <a class="btn text-info mb-3"
+                                                              onclick="return abrir_modal('{% url 'ganadero:urlnuevoregistroleche' listleche.id acopio %}')"
+                                                              title="Editar">
+                                    <i class="fas fa-pencil-alt "></i>
+                                </a></small>
+                        </tr>
+                        {%endfor%}
+                        </tbody>
+                    </table>
+                </div>
+                {%else%}
+                <p>sin registro de leche</p>
+                {%endif%}
+
+                {%else%}
+                <p>operador sin asignar acopio o no esta activo</p>
+                {%endif%}
+            </div>
+        </div>
+    </div>
+</div>
+<div id="popup" class="modal fade" role="dialog">
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script>
+    function abrir_modal(url)
+{
+$('#popup').load(url, function()
+{
+$(this).modal('show');
+});
+return false;
+}
+function cerrar_modal()
+{
+$('#popup').modal('hide');
+return false;
+}
+
+
+
+</script>
+
+
+{% endblock%}
+
+
+
+

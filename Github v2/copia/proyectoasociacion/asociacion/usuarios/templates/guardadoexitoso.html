@@ -1,0 +1,24 @@
+{% extends "indexusuario.html" %}
+{% block content %}
+<br><br><br>
+<div id="miModal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><b>Mensaje...!</b></h2>
+            </div>
+            <div class="modal-body">
+                 <p class="text-center">
+                    Registro guardado
+                    <span class="glyphicon glyphicon-floppy-saved"></span>
+                </p>
+            </div>
+            <div class="modal-footer">
+
+                    <a class="btn btn-primary guardar" href="{% url 'usuarios:urlBuscarusuario'%}">Aceptar</a>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

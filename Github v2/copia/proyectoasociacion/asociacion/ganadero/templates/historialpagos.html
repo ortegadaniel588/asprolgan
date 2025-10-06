@@ -1,0 +1,99 @@
+{% extends "indexganadero.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="col-lg-12 mt-4">
+        <div class="card">
+            <div class="card-header border-0">
+                <h3 class="text-center">Pagos realizados </h3>
+                <form action="{% url 'ganadero:urllistaprueba' gan aco %}" method="get">
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha inicio</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="inicio"
+                                    required autofocus placeholder="Ingrese fecha inicio">
+                        </div>
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha fin</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="fin"
+                                    required autofocus placeholder="Ingrese fecha fin">
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-4 text-center" style="">
+                        <button class="btn btn-success " type="submit" style="border-radius:30px;"><i
+                                class="fas fa-search"></i> Buscar
+                        </button>
+
+                        </button>
+                    </div>
+                </form>
+
+
+                {%if historial%}
+                <div class="mx-5">
+                    <div class="table-responsive my-3">
+                        <table class="table" id="example">
+                            <thead class="thead-dark">
+                            <tr>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Cantidad Litros</th>
+                                <th scope="col">valor litro</th>
+                                <th scope="col">valor total</th>
+                                <th scope="col">Opciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for prueba in historial %}
+                            <tr>
+                                <td>{{prueba.fechapago}}</td>
+                                <td>{{prueba.totallitros}}</td>
+                                <td>{{prueba.valorlitro}}</td>
+                                <td>{{prueba.pagototal}}</td>
+                                <td>
+                                    <a class="btn btn-dark " target="_Blank"
+                                       href="{% url 'ganadero:urlimprimirpago' idgan idaco idteso prueba.id%}"
+                                       style="border-radius: 20px"><i class="fas fa-user-plus"></i> imprimir</a>
+
+                                </td>
+                            </tr>
+                            {%endfor%}
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                    {%else%}
+                    <p>usuario sin pagos </p>
+                    {%endif%}
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {% endblock %}
+
+    {% block js %}
+    <script>
+    $(document).ready(function() {
+    $('#example').DataTable( {
+        dom: 'Bfrtip',
+        buttons: [
+            'csv', 'excel', 'pdf', 'print'
+        ]
+    } );
+} );
+
+    </script>
+
+    {% endblock%}
+
+
+
+

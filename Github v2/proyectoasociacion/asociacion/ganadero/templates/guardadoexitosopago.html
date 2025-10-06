@@ -1,0 +1,25 @@
+{% extends "indexganadero.html" %}
+{% block content %}
+<br><br><br>
+<div id="miModal">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <center><i class="fas fa-check-circle fa-4x" style="margin-top: 10px; color: green;"></i></center>
+            <div class="modal-header">
+                <h2 class="modal-title" style="margin: auto;"><b>¡Pago exitoso!</b></h2>
+            </div>
+            <div class="modal-body">
+                 <p class="text-center">
+                    El pago se ha procesado exitosamente.
+                    <span class="glyphicon glyphicon-floppy-saved"></span>
+                </p>
+            </div>
+            <div class="modal-footer">
+
+                    <a class="btn btn-success guardar" href="{% url 'ganadero:urllistapagoleche'%}">Aceptar</a>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+<div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+        {%if object %}
+        <form role="form" action="" method="post"
+              enctype="multipart/form-data">
+            <div class="modal-header py-2">
+                <h3 class="modal-title"><b>EDITAR</b></h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {%else %}
+            <form role="form" action="{% url 'ganadero:urlnuevaentregaleche' operador acopio %}" method="post"
+                  enctype="multipart/form-data">
+                <div class="modal-header py-2">
+                    <h3 class="modal-title"><b>NUEVO</b></h3>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {%endif%}
+                <div class="modal-body">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label for="asociacion">Fecha de entrega * :</label>
+                            {{ form.fechaentrega}}
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="medidaregla">Medida de regla * :</label>
+                            {{ form.medidaregla}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="pruebareductasa">Cantidad por litro * :</label>
+                            {{ form.cantidad}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="nombreconductor">Nombre del conductor * :</label>
+                            {{ form.nombreconductor}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="resulreductasa">Documento del conductor * :</label>
+                            {{ form.documento}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="telefono">Télefono móvil del conductor :</label>
+                            {{ form.telefono}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="placavehiculo">Placa del vehiculo * :</label>
+                            {{ form.placavehiculo}}
+                        </div>
+
+
+                        <div class="modal-footer mb-3">
+                            <button type="submit" class="btn btn-success"><i class="far fa-save"></i> Guardar</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+{% extends "indexadministracion.html" %}
+{% block content %}
+<div class="container">
+    <div class="my-5">
+        <a class="btn btn-dark pull-right" href=""><i class="fas fa-arrow-left"></i>
+            Regresar</a>
+        <p>{{errors}}</p>
+        <h2 class="text-center">Información del acopio</h2>
+    </div>
+
+    <div class="card ">
+        <div class="card-header border-0">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consulta de leche a ganadero</h5>
+                            <p class="card-text">Informacion de las entregas de leche diaria por ganadero. </p>
+                            <a href="{% url 'ganadero:urllistalecheregistradap' idaco%}" class="btn btn-success">
+                                Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consulta de entregas de leche </h5>
+                            <p class="card-text"> Informacion de las entregas de leche al camion recolector.</p>
+                            <a href="{% url 'ganadero:urlentregalechep' idaco%}" class="btn btn-success">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consulta de pagos de leche </h5>
+                            <p class="card-text">Información de los pagos realizados a los ganaderos. </p>
+                            <a href="{% url 'ganadero:urllistapagostotalp' idaco%}" class="btn btn-success">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consulta de familias</h5>
+                            <p class="card-text">Información de las familias de los ganaderos.</p>
+                            <a href="{% url 'usuarios:urlreportesfamiliap' idaco%}" class="btn btn-success">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                   <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consultar ganaderos</h5>
+                            <p class="card-text">Información  de los ganaderos.</p>
+                            <a href="{% url 'usuarios:urlreportesganaderopre' idaco%}" class="btn btn-success">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script>
+
+
+</script>
+
+{% endblock%}
+
+
+

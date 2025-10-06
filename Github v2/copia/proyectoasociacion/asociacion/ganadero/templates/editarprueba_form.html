@@ -1,0 +1,60 @@
+<div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+        {%if object %}
+        <form role="form" action="{% url 'ganadero:urleditarprueba' gan aco object.id %}" method="post"
+              enctype="multipart/form-data">
+            <div class="modal-header py-2">
+                <h3 class="modal-title"><b>EDITAR</b></h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {%else %}
+            <form role="form" action="" method="post"
+                  enctype="multipart/form-data">
+                <div class="modal-header py-2">
+                    <h3 class="modal-title"><b>NUEVO</b></h3>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {%endif%}
+                <div class="modal-body">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label for="asociacion">cantidad</label>
+                            {{ form.cantidad}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="vereda">pruebaalchol</label>
+                            {{ form.pruebaalchol}}
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="pruebamastitis">pruebamastitis</label>
+                            {{ form.pruebamastitis}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="pruebareductasa">pruebareductasa</label>
+                            {{ form.pruebareductasa}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="fechaentrega">fechaentrega</label>
+                            {{ form.fechaentrega}}
+                        </div>
+                            <div class="form-group col-md-12">
+                            <label for="resulreductasa">resulreductasa</label>
+                            {{ form.resulreductasa}}
+                        </div>
+
+                        <div class="modal-footer mb-3">
+                            <button type="submit" class="btn btn-success"><i class="far fa-save"></i> Guardar</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </form>
+    </div>
+</div>

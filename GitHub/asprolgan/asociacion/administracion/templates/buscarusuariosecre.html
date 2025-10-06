@@ -1,0 +1,39 @@
+{% extends "indexadministracion.html" %}
+{% block content %}
+<div class="container-fluid">
+
+    <div class="col-lg-12 mt-4">
+        <div class="card">
+            <div class="card-header border-0">
+                <h3 class="text-center">Buscar Usuario </h3>
+            </div>
+
+        </div>
+    </div>
+    <div class="col-lg-12 mt-4" align="center">
+        <div class="card w-75 "  >
+            <div class="card-header border-0">
+                <div class="col-md-12 text-center">
+                    <div class="row mt-4">
+                        <form action="{%url 'administracion:urllistasecretaria' docb%}" method="get">
+                            <div class="col-md-12 mt-2">
+                                <input
+                                        class="form-control text-center"
+                                        type="text"
+                                        name="q"
+                                        required autofocus placeholder="Ingrese número de documento">
+                            </div>
+                            <div class="col-md-12 mt-4 text-center" style="">
+                                <button class="btn btn-info " type="submit"><i class="fas fa-search"></i> Buscar</button>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

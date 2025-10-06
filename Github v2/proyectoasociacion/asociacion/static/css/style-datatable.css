@@ -1,0 +1,171 @@
+/*override bootstrap variables*/
+:root {
+    --primary: #0099cc;
+    --secondary: #676767;
+    --info: #00c1d4;
+    --danger: #9f0d1d;
+}
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+.bg-info {
+    background-color: var(--info) !important;
+}
+.text-primary {
+    color: var(--primary) !important;
+}
+.text-secondary {
+    color: var(--secondary) !important;
+}
+.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+.btn-primary:hover {
+    background-color: #0670ae !important;
+    border-color: #0670ae !important;
+}
+.btn-danger {
+    background-color: var(--danger) !important;
+}
+.btn-danger:hover {
+    background-color: #dc3845 !important;
+    border-color: #dc3845 !important;
+}
+
+:after, :before {
+    box-sizing: border-box;
+}
+a {
+    color: #337ab7;
+    text-decoration: none;
+}
+i{
+  margin-bottom:4px;
+}
+.btn {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.42857143;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+.btn-app {
+    color: white;
+    box-shadow: none;
+    border-radius: 3px;
+    position: relative;
+    padding: 8px 10px;
+    margin: 0;
+    min-width: 60px;
+    max-width: 80px;
+    text-align: center;
+    border: 1px solid #ddd;
+    background-color: #f4f4f4;
+    font-size: 10px;
+    transition: all .2s;
+    background-color: steelblue !important;
+}
+.btn-app > .fa, .btn-app > .glyphicon, .btn-app > .ion {
+    font-size: 14px;
+    display: block;
+}
+.btn-app:hover {
+    border-color: #aaa;
+    transform: scale(1.1);
+}
+.pdf {
+  background-color: #dc2f2f !important;
+}
+.excel {
+    background-color: #3ca23c !important;
+}
+.csv {
+    background-color: #e86c3a !important;
+}
+.imprimir {
+    background-color: #8766b1 !important;
+}
+/*
+Esto es opcional pero sirve para que todos los botones de 
+exportacion se distribuyan de manera equitativa usando flexbox
+
+.flexcontent {
+    display: flex;
+    justify-content: space-around;
+}
+*/
+.selectTable{
+  height:40px;
+  float:right;
+}
+div.dataTables_wrapper div.dataTables_filter {
+    text-align: left;
+    margin-top: 15px;
+}
+.btn-secondary {
+    color: #fff;
+    background-color: #007bff;
+}
+.btn-secondary:hover {
+    color: #fff;
+    background-color: #0870DF;
+    border-color: #545b62;
+}
+.title-table{
+  color:#606263;
+  text-align:center;
+  margin-top:15px;
+  margin-bottom:15px;
+  font-weight:bold;
+}
+.inline{
+  display:inline-block;
+  padding:0;
+}
+
+#table tfoot input{
+    width: 100% !important;
+}
+#table tfoot {
+    display: table-header-group !important;
+}
+table.dataTable thead .sorting:before, table.dataTable thead .sorting_asc:before, table.dataTable thead .sorting_desc:before, table.dataTable thead .sorting_asc_disabled:before, table.dataTable thead .sorting_desc_disabled:before {
+    right: 1.2em;
+}
+div.dataTables_wrapper div.dataTables_info {
+    white-space: normal;
+}
+div.dataTables_wrapper div.dataTables_filter {
+    display: none;
+}
+
+@media (max-width: 576px){
+    .btn-app {
+        color: white;
+        box-shadow: none;
+        border-radius: 3px;
+        position: relative;
+        padding: 8px 1px;
+        margin: 0;
+        min-width: 49px;
+        max-width: 60px;
+        text-align: center;
+        border: 1px solid #ddd;
+        background-color: #f4f4f4;
+        font-size: 8.3px;
+        transition: all .2s;
+    }
+    .selectTable{
+      height:36px;
+      float:left;
+      margin-bottom: .2rem;
+    }
+}

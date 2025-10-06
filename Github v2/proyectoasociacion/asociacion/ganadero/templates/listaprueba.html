@@ -1,0 +1,114 @@
+{% extends "indexganadero.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="col-lg-12 mt-4">
+        <div class="card">
+            <div class="card-header border-0">
+                <h3 class="text-center">Registro de prueba </h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-12 mt-4">
+        <div class="card">
+            <div class="card-header border-0">
+                <h5 class="text-center">Lista de pruebas </h5>
+                <form action="{% url 'ganadero:urllistaprueba' gan aco %}" method="get">
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha inicio</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="inicio"
+                                    required autofocus placeholder="Ingrese fecha inicio">
+                        </div>
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha fin</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="fin"
+                                    required autofocus placeholder="Ingrese fecha fin">
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-4 text-center" style="">
+                        <button class="btn btn-success " type="submit" style="border-radius:30px;"><i
+                                class="fas fa-search"></i> Filtrar
+                        </button>
+
+                        </button>
+                    </div>
+                </form>
+                {%if registro%}
+                <div class="table-responsive my-5">
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr style="background: #494e53; color: white; text-align: center;">
+                            <th scope="col">Cantidad litros</th>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Prueba alcohol</th>
+                            <th scope="col">Prueba mastitis</th>
+                            <th scope="col">Prueba reductaza</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for prueba in registro %}
+                        <tr>
+                            <td>{{prueba.cantidad}}</td>
+                            <td>{{prueba.fechaentrega}}</td>
+                            <td>{{prueba.get_pruebaalchol_display}}</td>
+                            <td>{{prueba.get_pruebamastitis_display}}</td>
+                            <td>{{prueba.resulreductasa}}</td>
+
+                            <td>
+                          <small class="text-muted"> <a class="btn text-success mb-3"
+                                                              onclick="return abrir_modal('{% url 'ganadero:urleditarprueba' gan aco prueba.id %}')"
+                                                              title="Prueba de reductasa">
+                                                              <i class="fas fa-diagnoses"></i>
+                                                            Registrar prueba<br/>(Reductasa)
+                                </a></small>
+                                </a></small>
+                            </td>
+                        </tr>
+                        {%endfor%}
+                        </tbody>
+                    </table>
+                </div>
+
+                {%else%}
+                <p style="color: red;">Ganadero sin pruebas pendientes. </p>
+                {%endif%}
+            </div>
+        </div>
+    </div>
+</div>
+<div id="popup" class="modal fade" role="dialog">
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script>
+    function abrir_modal(url)
+{
+$('#popup').load(url, function()
+{
+$(this).modal('show');
+});
+return false;
+}
+function cerrar_modal()
+{
+$('#popup').modal('hide');
+return false;
+}
+
+</script>
+
+
+{% endblock%}
+
+
+
+

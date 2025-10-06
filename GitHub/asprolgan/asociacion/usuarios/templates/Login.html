@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AdminLTE 3 | Log in (v2)</title>
+    <link alt="Cinque terre" rel="shortcut icon" href="../../static/css/publico/imagenes/icon.ico"/>
+    
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+        {% load static %}
+    {% load static from static %}
+    <link rel="stylesheet" href="{% static 'css/publico/plugins/fontawesome-free/css/all.min.css' %}">
+    <!-- icheck bootstrap -->
+    <link rel="stylesheet" href="{% static 'css/publico/plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{% static 'css/publico/dist/css/adminlte.min.css' %}">
+</head>
+<body class="hold-transition login-page">
+<body class="hold-transition login-page">
+
+<div class="container-fluid">
+    <br>
+  <h1 style="text-align: center;">Asprolgan</h1>
+
+
+<div class="container-fluid" style="margin-top: 7%;">
+    <div class="row">
+              <div class="col-sm-4"></div>
+
+      <div style="margin: 0px; padding: 0px; border-radius: 30px;" class="text-end col-sm-2">
+        <img style="border-top-left-radius: 3%; border-bottom-left-radius: 3%;" width="250" src="../../static/css/publico/imagenes/mision.jpg">
+      </div>
+      <div style="margin: 0px; padding: 0.9%; background: white; border-top-right-radius: 3%; border-bottom-right-radius: 3%;" class="col-sm-2">
+        <br/>
+            <center><i class="far fa-user fa-lg"></i></center>
+            <h4 style="text-align: center;"> Inicio de sesión</h4>
+            <br/>
+            <form action="." method="post">{% csrf_token %}
+
+                
+                {% for field in form %}
+                <div class="input-group mb-3">
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <div class="row" style="text-align: center;">
+                    <div class="col-12">
+                        <br/>
+                        <button type="submit" class="btn btn-success btn-block"><i class="fas fa-user-check"></i> Iniciar sesión</button>
+                    </div>
+                    {% if message %}
+                    <p class="text-danger text-center"><b>{{message}}</b></p>
+                    {% endif %}
+                </div>
+            </form>
+    </div>
+    <div class="col-sm-4"></div>
+
+    </div>
+    <br>
+  </div> 
+  
+<!--
+<div class="login-box">-->
+    <!-- /.login-logo -->
+
+    <!--<div class="card card-outline card-success">
+        <div class="card-header text-center">
+            <a class="h1" style="color: black;"><b>INICIO DE SESIÓN</b></a>
+        </div>
+        
+        <div class="card-body">
+
+            <form action="." method="post">{% csrf_token %}
+
+                {% for field in form %}
+                <div class="input-group mb-3">
+                    {{ field }}
+                </div>
+                {% endfor %}
+                <div class="row" style="text-align: center;">
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-success btn-block">INICIAR SESIÓN</button>
+                    </div>
+                    {% if message %}
+                    <p class="text-danger text-center"><b>{{message}}</b></p>
+                    {% endif %}
+                </div>
+            </form>
+        </div>-->
+        <!-- /.card-body -->
+    <!--</div>-->
+    <!-- /.card -->
+<!--</div>-->
+<!-- /.login-box -->
+
+<script src="{% static 'css/publico/plugins/jquery/jquery.min.js' %}"></script>
+<!-- Bootstrap 4 -->
+<script src="{% static 'css/publico/plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<!-- AdminLTE App -->
+<script src="{% static 'css/publico/dist/js/adminlte.min.js' %}"></script>
+</body>
+
+
+

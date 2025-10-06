@@ -1,0 +1,217 @@
+{% load static %}
+{% load static from static %}
+<a href="index3.html" class="brand-link">
+    <img src="{% static 'css/publico/imagenes/logobarra.png' %}" alt="AdminLTE Logo"
+         class="brand-image img-circle elevation-3"
+         style="opacity: .8;">
+    <span class="brand-text font-weight-light">Asprolgan</span>
+</a>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <!-- Sidebar user panel (optional) -->
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+            <img src="{% static 'css/publico/dist/img/user2-160x160.jpg' %}" class="img-circle elevation-2" id="imgaprolgan" 
+                 alt="User Image">
+        </div>
+        <style>
+            #imgaprolgan:hover{
+                width: 80px;
+                transition: 1s;
+            }
+        </style>
+
+
+        <div class="info">
+            <a href="#" class="d-block">Alexander Pierce</a>
+        </div>
+    </div>
+
+    <!-- SidebarSearch Form -->
+    <div class="form-inline">
+        <div class="input-group" data-widget="sidebar-search">
+            <input class="form-control form-control-sidebar" type="search" placeholder="Buscar"
+                   aria-label="Search">
+            <div class="input-group-append">
+                <button class="btn btn-sidebar">
+                    <i class="fas fa-search fa-fw"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"
+            data-accordion="false">
+            <!-- Add icons to the links using the .nav-icon class
+                 with font-awesome or any other icon font library -->
+            <li class="nav-item menu-open">
+                <a href="{% url 'usuarios:urlBuscarusuario'%}" class="nav-link ">
+                    <i class="fas fa-users"></i>
+                    <p>
+                        Registrar Usuarios
+
+                    </p>
+                </a>
+            </li>
+            <li class="nav-item menu-open">
+                <a href="{% url 'usuarios:urlBuscarusuariofamilia'%}" class="nav-link ">
+                    <i class="fas fa-users"></i>
+                    <p>
+                        Familia
+                    </p>
+                </a>
+            </li>
+
+            <li class="nav-item menu-open">
+                <a href="{% url 'ganadero:urlpganadero'%}" class="nav-link ">
+                    <i class="fas fa-users"></i>
+                    <p>
+                        Ganadero
+                    </p>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-tachometer-alt"></i>
+                    <p>
+                        Administrativos
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urllistaasociacion'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-users"></i>
+                            <p>Asociacion</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urlppresidente'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-user-tie"></i>
+                            <p>Presidente</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urlpsecretaria'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-headset"></i>
+                            <p>Secretaria</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urllistaacopio'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-people-carry"></i>
+                            <p> Acopio</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urlptesorera'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <p>Tesorera</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urlpoperador'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-hard-hat"></i>
+                            <p>Operador</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index3.html" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-hard-hat"></i>
+                            <i class="fas fa-plus"></i>
+                            <p>Operador Suplente</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+             <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-tachometer-alt"></i>
+                    <p>
+                        Operador
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="{% url 'ganadero:urlpregistroleche'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-users"></i>
+                            <p>Registar leche</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'ganadero:urlentregaleche'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-user-tie"></i>
+                            <p>entrega de leche</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+             <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-tachometer-alt"></i>
+                    <p>
+                        Tesorera
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="{% url 'ganadero:urllistapagoleche'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-users"></i>
+                            <p>Pagar Leche</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'ganadero:urllistapagostotal'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-user-tie"></i>
+                            <p>entrega de leche</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+               <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-tachometer-alt"></i>
+                    <p>
+                        Reportes
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="{% url 'usuarios:urlreporteusuarios'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-users"></i>
+                            <p>Usuarios</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'ganadero:urllistapagostotal'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <i class="fas fa-user-tie"></i>
+                            <p>Familia</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <!-- /.sidebar-menu -->
+</div>

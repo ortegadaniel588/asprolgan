@@ -1,0 +1,22 @@
+{% extends "indexusuario.html" %}
+{% block content %}
+
+<div id="miModal" style="margin-top: 5%;">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title text-center"><i class="fas fa-check-circle fa-3x" style="color: green;"></i><br><b>¡Registro completado!</b></h2>
+            </div>
+            <div class="modal-body">
+                <p class="text-center">
+                    El usuarior se guardo con éxito.
+                    <span class="glyphicon glyphicon-floppy-saved"></span>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-dark guardar" href="{% url 'usuarios:urlBuscarusuario'%}">Aceptar</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

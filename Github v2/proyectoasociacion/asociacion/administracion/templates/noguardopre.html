@@ -1,0 +1,26 @@
+{% extends "indexadministracion.html" %}
+{% block content %}
+
+<div id="miModal" style="margin-top: 5%;">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h2 class="modal-title text-center"><i class="far fa-check-circle fa-lg"></i><br>Registro No Aceptado
+                    </b> </h2>
+
+            </div>
+            <div class="modal-body">
+                <p class="text-center">
+                    <br>
+                    !Desactivar Presidente Activo!
+                    <span class="glyphicon glyphicon-floppy-saved"></span>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-dark guardar" href="{% url 'administracion:urlbuscarusuriop'%}">Aceptar</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% load static %}
+{% load static from static %}
+<a href="index3.html" class="brand-link">
+    <img src="{% static 'css/publico/imagenes/logobarra.png' %}" alt="AdminLTE Logo"
+         class="brand-image img-circle elevation-3"
+         style="opacity: .8">
+    <span class="brand-text font-weight-light">Administrador</span>
+</a>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <!-- Sidebar user panel (optional) -->
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+            <img src="{% static 'css/publico/dist/img/user2-160x160.jpg' %}" class="img-circle elevation-2"
+                 alt="User Image">
+        </div>
+
+
+        <div class="info">
+            <a href="#" class="d-block">Alexander Pierce</a>
+        </div>
+    </div>
+
+    <!-- SidebarSearch Form -->
+    <div class="form-inline">
+        <div class="input-group" data-widget="sidebar-search">
+            <input class="form-control form-control-sidebar" type="search" placeholder="Buscar"
+                   aria-label="Search" title="buscar">
+            <div class="input-group-append">
+                <button class="btn btn-sidebar">
+                    <i class="fas fa-search fa-fw"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"
+            data-accordion="false">
+            <!-- Add icons to the links using the .nav-icon class
+                 with font-awesome or any other icon font library -->
+            <li class="nav-item menu-open">
+                <a href="{% url 'usuarios:urlBuscarusuario'%}" class="nav-link ">
+                    <i class="fas fa-users"></i>
+                    <p>
+                        Registrar Usuarios
+
+                    </p>
+                </a>
+            </li>
+                     <li class="nav-item menu-open">
+                <a href="{% url 'usuarios:urlBuscarusuariofamilia'%}" class="nav-link ">
+                    <i class="fas fa-users"></i>
+                    <p>
+                        Familia
+                    </p>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="nav-icon fas fa-tachometer-alt"></i>
+                    <p>
+                        Administrativos
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="{% url 'administracion:urllistaasociacion'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Asociacion</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urlppresidente'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Presidente</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urlpsecretaria'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Secretaria</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urllistaacopio'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p> Acopio</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'administracion:urlptesorera'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Tesorera</p>
+                        </a>
+                    </li>
+                           <li class="nav-item">
+                        <a href="{% url 'administracion:urlpoperador'%}" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Operador</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../../index3.html" class="nav-link">
+                            <i class="far fa-circle nav-icon"></i>
+                            <p>Operador Suplente</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <!-- /.sidebar-menu -->
+</div>

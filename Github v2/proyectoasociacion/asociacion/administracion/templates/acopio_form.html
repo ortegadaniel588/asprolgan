@@ -1,0 +1,57 @@
+<div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+        {%if object %}
+        <form role="form" action="{% url 'administracion:urleditaracopio' object.id %}" method="post"
+              enctype="multipart/form-data">
+            <div class="modal-header py-2">
+                <h3 class="modal-title"><b>EDITAR</b></h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            {%else %}
+            <form role="form" action="{% url 'administracion:urlnuevoacopio'%}" method="post"
+                  enctype="multipart/form-data">
+                <div class="modal-header py-2">
+                    <h3 class="modal-title"><b>NUEVO</b></h3>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {%endif%}
+                <div class="modal-body">
+                    {% csrf_token %}
+                    <div class="form-row">
+                             <div class="form-group col-md-12">
+                            <label for="asociacion">Código * :</label>
+                            {{ form.codigo}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="asociacion">Asociación  * :</label>
+                            {{ form.asociacion}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="vereda">Vereda * :</label>
+                            {{ form.vereda}}
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label for="nombreacopio">Nombre del Acopio * :</label>
+                            {{ form.nombreacopio}}
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label for="descripcion">Coordenadas * :</label>
+                            {{ form.descripcion}}
+                        </div>
+
+                        <div class="modal-footer mb-3">
+                            <button type="submit" class="btn btn-success"><i class="far fa-save"></i> Guardar</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,150 @@
+{% extends "indexganadero.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="col-lg-12 mt-4">
+        <div class="card">
+            <div class="card-header border-0">
+                <h2 class="text-center">Pagos realizados </h2>
+            </div>
+
+        </div>
+    </div>
+    <div class="col-lg-12 mt-4">
+        <div class="card">
+            <div class="card-header border-0">
+                <h3 class="text-center">Lista de pagos </h3>
+                <form action="{% url 'ganadero:urllistaprueba' gan aco %}" method="get">
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha inicio</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="inicio"
+                                    required autofocus placeholder="Ingrese fecha inicio">
+                        </div>
+                        <div class="col-md-6 mt-2">
+                            <label>Fecha fin</label>
+                            <input
+                                    class="form-control text-center"
+                                    type="date"
+                                    name="fin"
+                                    required autofocus placeholder="Ingrese fecha fin">
+                        </div>
+                    </div>
+                    <div class="col-md-12 mt-4 text-center" style="">
+                        <button class="btn btn-success " type="submit" style="border-radius:30px;"><i
+                                class="fas fa-search"></i> Filtrar
+                        </button>
+
+                        </button>
+                    </div>
+                </form>
+
+
+                {%if historial%}
+                <div class="mx-5">
+                    <div class="table-responsive my-3">
+                        <table class="table table-bordered" id="example">
+                            <thead>
+                            <tr style="background: #494e53; color: white;">
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Cantidad Litros</th>
+                                <th scope="col">Valor litro</th>
+                                <th scope="col">Valor total</th>
+                                <th scope="col">Opciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for prueba in historial %}
+                            <tr>
+                                <td>{{prueba.fechapago}}</td>
+                                <td>{{prueba.totallitros}}</td>
+                                <td>{{prueba.valorlitro}}</td>
+                                <td>{{prueba.pagototal}}</td>
+                                <td>
+                                    <a class="btn text-success " target="_Blank"
+                                       href="{% url 'ganadero:urlimprimirpago' idgan idaco idteso prueba.id%}"
+                                       style="border-radius: 20px"><i class="fas fa-print"></i> Imprimir</a>
+
+                                </td>
+                            </tr>
+                            {%endfor%}
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                    {%else%}
+                    <p style="color: red;">Ganadero sin pagos realizados.</p>
+                    {%endif%}
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {% endblock %}
+
+    {% block js %}
+    <script>
+$(document).ready(function() {
+  $('#example').DataTable({
+    dom: 'Bfrtip',
+    responsive: "true",
+        buttons: [
+            {
+                extend: 'copy',
+                text: '<i class="fas fa-paste"></i><br/> Copiar',
+                titleAttr: "Copiar",
+                className: 'btn btn-info',
+
+            },
+            {
+                extend: 'pdf',
+                text: '<i class="far fa-file-pdf"></i><br/> PDF',
+                titleAttr: "PDF",
+                className: 'btn btn-danger',
+
+            },
+            {
+                extend: 'excel',
+                text: '<i class="far fa-file-excel"></i><br/> Excel',
+                titleAttr: "Excel",
+                className: 'btn btn-success',
+
+            },
+            {
+                extend: 'csv',
+                text: '<i class="far fa-file-alt" style="color: "white";"></i><br/> CSV',
+                titleAttr: "CSV",
+                className: 'btn bg-orange',
+
+            },
+            {
+                extend: 'print',
+                text: '<i class="fas fa-print"></i><br/> Imprimir',
+                titleAttr: "Imprimir",
+                className: 'btn bg-purple',
+            },
+            
+            
+
+        ],
+
+        "language": {
+        "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json",
+
+    },
+
+  });
+});
+
+    </script>
+
+    {% endblock%}
+
+
+
+

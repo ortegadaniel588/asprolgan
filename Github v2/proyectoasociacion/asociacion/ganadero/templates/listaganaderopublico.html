@@ -1,0 +1,58 @@
+{% extends "indexadministracion.html" %}
+{% block content %}
+<div class="container">
+    <div class="my-5">
+        <a class="btn btn-dark pull-right" href=""><i class="fas fa-arrow-left"></i>
+            Regresar</a>
+        <p>{{errors}}</p>
+        <h2 class="text-center">Información ganadera</h2>
+    </div>
+
+    <div class="card ">
+        <div class="card-header border-0">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consulta de leche</h5>
+                            <p class="card-text">Información de la leche entregda por el ganadero. </p>
+                            <a href="{% url 'ganadero:urllistalechepueblico' idaco%}" class="btn btn-success">
+                                Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consulta de pagos</h5>
+                            <p class="card-text">Información de los pagos realizados al ganadero. </p>
+                            <a href="{% url 'ganadero:urlpagosganaderop' idaco%}" class="btn btn-success">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+                   <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Consulta de ruv</h5>
+                            <p class="card-text">Información de los ruv cargados en el sistema. </p>
+                            <a href="{% url 'ganadero:urllistaganruvpublico' idaco%}" class="btn btn-success">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script>
+
+
+</script>
+
+{% endblock%}
+
+
+

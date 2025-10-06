@@ -1,0 +1,127 @@
+{% extends "indexganadero.html" %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12 mt-4">
+            <div class="card">
+                <div class="card-header border-0">
+                    <h3 class="text-center">Familia </h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="card ">
+                <div class="card-header border-0">
+                    <div class="col-lg-12 mt-4">
+                        {%if familia%}
+
+                        <table class="table table-bordered" id="example">
+                            <thead class="thead" style="background: #494e53; color: white;">
+
+                            <tr style="text-align: center;">
+                                <th scope="col">Documento</th>
+                                <th scope="col">Nombres</th>
+                                <th scope="col">Jefe de hogar</th>
+                                <th scope="col">Parentasco</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for fam in listafamilia %}
+                            <tr>
+                                <td>{{fam.usuario.documento}}</td>
+                                <td> {{fam.usuario.nombre1}}
+                                    {%if fam.usuario.nombre2%}
+                                    {{fam.usuario.nombre2}}
+                                    {%endif%}
+
+                                    {{fam.usuario.apellido1}}
+                                    {%if fam.usuario.apellido2 %}
+                                    {{fam.usuario.apellido2}}
+                                    {%endif%}
+                                </td>
+                                <td>{%if fam.jefehogar %}
+                                    SI
+                                    {%endif%}
+                                </td>
+                                <td>{{fam.get_parentesco_display}}</td>
+                            </tr>
+                            {%endfor%}
+                            </tbody>
+                        </table>
+                        {%else%}
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <fieldset class="scheduler-border">
+                                <legend class="text-center">...MENSAJE...</legend>
+                                <p class="text-center" style="color: red;">Usuario no encontrado.</p>
+                                <p class="text-center">{{errors}}</p>
+                            </fieldset>
+                            <hr/>
+                        </div>
+                        {%endif%}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block js %}
+<script>
+$(document).ready(function() {
+  $('#example').DataTable({
+    dom: 'Bfrtip',
+    responsive: "true",
+        buttons: [
+            {
+                extend: 'copy',
+                text: '<i class="fas fa-paste"></i><br/> Copiar',
+                titleAttr: "Copiar",
+                className: 'btn btn-info',
+
+            },
+            {
+                extend: 'pdf',
+                text: '<i class="far fa-file-pdf"></i><br/> PDF',
+                titleAttr: "PDF",
+                className: 'btn btn-danger',
+
+            },
+            {
+                extend: 'excel',
+                text: '<i class="far fa-file-excel"></i><br/> Excel',
+                titleAttr: "Excel",
+                className: 'btn btn-success',
+
+            },
+            {
+                extend: 'csv',
+                text: '<i class="far fa-file-alt" style="color: "white";"></i><br/> CSV',
+                titleAttr: "CSV",
+                className: 'btn bg-orange',
+
+            },
+            {
+                extend: 'print',
+                text: '<i class="fas fa-print"></i><br/> Imprimir',
+                titleAttr: "Imprimir",
+                className: 'btn bg-purple',
+            },
+
+
+        ],
+
+        "language": {
+        "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json",
+
+    },
+
+  });
+});
+
+
+
+
+</script>
+{% endblock%}
+

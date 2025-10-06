@@ -1,0 +1,103 @@
+{% extends "indexganadero.html" %}
+{% block content %}
+<style>
+        fieldset {
+	background-color: rgba(111, 66, 193, 0.3);
+	border-radius: 4px;
+}
+
+legend {
+	background-color: #fff;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	color: var(--purple);
+	font-size: 17px;
+	font-weight: bold;
+	padding: 1px 1px 1px 1px;
+	width: auto;
+}
+
+</style>
+<div class="container-fluid">
+
+    {%if listaids == 0%}
+ <h4> SELECCION DATOS</h4>
+    {%else%}
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row mt- 4">
+                <div class="col-md-2">
+                </div>
+                <div class="col-md-8">
+                    <div class="card  ">
+                        <div class="card-header border-0">
+                            <div class="col-md-12 text-center">
+                                <div class="row mt-4">
+                                    <form action="." method="post" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="row justify-content-center">
+                                            <fieldset>
+                                                <legend>Total a Pagar:</legend>
+                                                <div class="row justify-content-center">
+                                                    <input name="totallitros" type="hidden" value="{{totallitros}}">
+                                                    <input name="lista" type="hidden" value="{{lista}}">
+                                                    <div class="form-group col-sm-12 col-lg-12">
+                                                        <h4> Total litros : {{totallitros}}</h4>
+
+                                                    </div>
+                                                    <div class="form-group col-sm-9 col-lg-6">
+                                                        <label class="pt-2" for="valorlitro">valor litro :</label>
+                                                        <div class="form-group col-md-12">
+                                                            {{ form.valorlitro}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-sm-9 col-lg-6">
+                                                        <label class="pt-2" for="valordecuneto">Valor descuento:</label>
+                                                        <div class="form-group col-md-12">
+                                                            {{ form.descuento}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-sm-10 col-lg-10">
+                                                        <label class="pt-2" for="desripcion">Descripcion:</label>
+                                                        <div class="form-group col-md-12">
+                                                            {{ form.descripcion}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+
+                                        <div class="col-md-12 mt-4 text-center" style="">
+                                            <button class="btn btn-success " type="submit" style="border-radius: 20px;">
+                                                <i class="fas fa-search"></i> Pagar
+                                            </button>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                </div>
+            </div>
+        </div>
+    </div>
+    {%endif%}
+</div>
+
+
+{% endblock %}
+
+{% block js %}
+<script>
+</script>
+
+
+{% endblock%}
+
+
+
+
